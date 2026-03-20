@@ -121,3 +121,54 @@
 .month-header--clickable:hover {
   background: rgba(201, 167, 113, 0.25);
 }
+
+/* Mobile: YMD-Menü optimiert – größere Touch-Targets, bessere Lesbarkeit */
+@media (max-width: 768px), (hover: none) {
+  .date-picker-overlay {
+    padding: 16px;
+    align-items: flex-start;
+    overflow-y: auto;
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+
+  .date-picker-box {
+    min-width: min(320px, calc(100vw - 32px));
+    padding: 20px 18px 24px;
+    margin: auto 0 24px;
+  }
+
+  .date-picker-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+  }
+
+  .date-picker-row {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .date-picker-label {
+    flex: 0 0 56px;
+    font-size: 0.95rem;
+  }
+
+  .date-picker-select {
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    min-height: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .date-picker-actions {
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .date-picker-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+    min-height: 44px;
+    flex: 1;
+  }
+}

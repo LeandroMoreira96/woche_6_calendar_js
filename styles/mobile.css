@@ -136,6 +136,11 @@
   color: #f0e0a8;
 }
 
+.mobile-btn--date {
+  border-color: rgba(201, 167, 113, 0.7);
+  flex: 1;
+}
+
 /* Feiertage-Sektion: transparenter Container – Platz für Japan-Hinweis lassen */
 .mobile-holiday-section {
   flex: 1;
