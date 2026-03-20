@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Kalenderblatt – Mobile</title>
+    <script>
+      (function() {
+        var MOBILE_BREAKPOINT = 768;
+        function checkAndRedirect() {
+          if (window.innerWidth > MOBILE_BREAKPOINT && !/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            window.location.replace("index.html");
+          }
+        }
+        checkAndRedirect();
+        var resizeTimer;
+        window.addEventListener("resize", function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(checkAndRedirect, 150);
+        });
+        window.addEventListener("orientationchange", function() {
+          setTimeout(checkAndRedirect, 100);
+        });
+      })();
+    </script>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/sidebar.css" />
+    <link rel="stylesheet" href="styles/calendar-unit.css" />
+    <link rel="stylesheet" href="styles/calendar.css" />
+    <link rel="stylesheet" href="styles/history.css" />
+    <link rel="stylesheet" href="styles/date-picker.css" />
+    <link rel="stylesheet" href="styles/mobile.css" />
+  </head>
+
+  <body class="mobile-body">
+    <div class="app mobile-app">
+      <div class="mobile-scroll-container" id="mobile-scroll-container">
+        <!-- Seite 1: Kalender + Feiertage -->
+        <section class="mobile-page mobile-page--1" id="mobile-page-calendar">
+          <button type="button" class="mobile-info-icon" id="mobile-info-icon" onclick="openMobileInfoModal()" aria-label="Infos anzeigen">
+            <img src="layout_pictures/info_icon.svg" alt="" class="mobile-info-icon__svg">
+          </button>
+          <div class="mobile-calendar-wrapper">
+            <div class="calendar-unit" id="view-month-container">
+              <div class="calendar-unit__roll" id="calendar-roll-area"></div>
+              <div class="calendar-unit__parchment"></div>
+              <div class="calendar-unit__calendar" id="calendar-area"></div>
+            </div>
+          </div>
+
+          <div class="mobile-controls mobile-controls--compact">
+            <select id="state-select" class="mobile-select" onchange="changeStateSelection()">
+              <option value="ALLE">Alle (bundesweit)</option>
+              <option value="DE-BW">Baden-Württemberg</option>
+              <option value="DE-BY">Bayern</option>
+              <option value="DE-BE">Berlin</option>
+              <option value="DE-BB">Brandenburg</option>
+              <option value="DE-HB">Bremen</option>
+              <option value="DE-HH">Hamburg</option>
+              <option value="DE-HE">Hessen</option>
+              <option value="DE-MV">Mecklenburg-Vorpommern</option>
+              <option value="DE-NI">Niedersachsen</option>
+              <option value="DE-NW">Nordrhein-Westfalen</option>
+              <option value="DE-RP">Rheinland-Pfalz</option>
+              <option value="DE-SL">Saarland</option>
+              <option value="DE-SN">Sachsen</option>
+              <option value="DE-ST">Sachsen-Anhalt</option>
+              <option value="DE-SH">Schleswig-Holstein</option>
+              <option value="DE-TH">Thüringen</option>
+            </select>
+            <div class="mobile-controls-row">
+              <button id="holiday-button" class="mobile-btn" onclick="toggleHolidays()">Feiertage ausblenden</button>
+              <button class="mobile-btn" onclick="goToToday()">Heute</button>
+            </div>
+          </div>
+
+          <div class="mobile-holiday-section">
+            <h3 class="mobile-holiday-section__title" id="mobile-holiday-title">Feiertage im Monat</h3>
+            <div id="mobile-holiday-list" class="mobile-holiday-list"></div>
+          </div>
+
+          <div class="mobile-nav-events-wrapper">
+            <div class="mobile-japan-events-hint mobile-japan-events-hint--loading" id="mobile-japan-events-hint"><span class="mobile-japan-events-hint__spinner"></span><span>Lade Ereignisse …</span></div>
+            <button type="button" class="mobile-nav-btn mobile-nav-btn--down" onclick="scrollToMobileEvents()">
+              <span class="mobile-nav-btn__icon">↓</span>
+              <span class="mobile-nav-btn__text">Zu den Ereignissen</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Seite 2: Historische Ereignisse -->
+        <section class="mobile-page mobile-page--2" id="mobile-page-events">
+          <button type="button" class="mobile-nav-btn mobile-nav-btn--up" onclick="scrollToMobileCalendar()">
+            <span class="mobile-nav-btn__icon">↑</span>
+            <span class="mobile-nav-btn__text">Zurück zum Kalender</span>
+          </button>
+          <section class="content__info mobile-info" id="content-info">
+            <div class="content__header mobile-header">
+              <h1 class="content__title">Historische Ereignisse</h1>
+              <span class="content__month-year" id="content-month-year"></span>
+            </div>
+            <div id="holiday-list" class="mobile-holiday-list mobile-holiday-list--events"></div>
+            <div id="history-section">
+              <h2 class="content__subtitle content__subtitle--history" id="history-title">Historische Ereignisse</h2>
+              <span class="content__history-japan-hint" id="history-japan-hint"></span>
+              <span class="content__history-non-japan-hint" id="history-non-japan-hint"></span>
+              <ul class="content__events" id="history-events-list"></ul>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+
+    <!-- Info-Modal -->
+    <div id="mobile-info-modal" class="mobile-info-modal" onclick="if(event.target===this)closeMobileInfoModal()">
+      <div class="mobile-info-modal__box" onclick="event.stopPropagation()">
+        <button type="button" class="mobile-info-modal__close" onclick="closeMobileInfoModal()" aria-label="Schließen">×</button>
+        <h3 class="mobile-info-modal__title">Infos zum gewählten Tag</h3>
+        <div class="mobile-info-cards mobile-info-cards--modal" id="mobile-info-cards"></div>
+      </div>
+    </div>
+
+    <!-- Datumsauswahl Overlay -->
+    <div id="date-picker-overlay" class="date-picker-overlay" onclick="closeDatePickerOnBackdrop(event)">
+      <div class="date-picker-box" onclick="event.stopPropagation()">
+        <h3>Datum auswählen</h3>
+        <div class="date-picker-row">
+          <span class="date-picker-label">Jahr</span>
+          <select id="date-picker-year" class="date-picker-select" onchange="updateDatePickerDayOptions()"></select>
+        </div>
+        <div class="date-picker-row">
+          <span class="date-picker-label">Monat</span>
+          <select id="date-picker-month" class="date-picker-select" onchange="updateDatePickerDayOptions()"></select>
+        </div>
+        <div class="date-picker-row">
+          <span class="date-picker-label">Tag</span>
+          <select id="date-picker-day" class="date-picker-select">
+            <option value="">– Kein Tag –</option>
+          </select>
+        </div>
+        <div class="date-picker-actions">
+          <button type="button" class="date-picker-btn date-picker-btn--secondary" onclick="closeDatePicker()">Abbrechen</button>
+          <button type="button" class="date-picker-btn date-picker-btn--primary" onclick="applyDatePicker(); if(typeof scrollToMobileEvents==='function')scrollToMobileEvents();">Gehe zu</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/mobile-nav.js"></script>
+    <script src="js/date-utils.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/holidays.js"></script>
+    <script src="js/backgrounds.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/animations-mobile.js"></script>
+    <script src="js/animations/core.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+      (function() {
+        function updateMobileHolidayTitle() {
+          var el = document.getElementById("mobile-holiday-title");
+          if (el && typeof monthNames !== "undefined" && typeof currentMonth !== "undefined" && typeof currentYear !== "undefined") {
+            el.textContent = "Feiertage in " + monthNames[currentMonth - 1] + " " + currentYear;
+          }
+        }
+        window.addEventListener("load", function() {
+          setTimeout(updateMobileHolidayTitle, 100);
+        });
+        var origRender = window.renderCalendar;
+        if (origRender) {
+          window.renderCalendar = function() {
+            origRender.call(window);
+            updateMobileHolidayTitle();
+          };
+        }
+      })();
+    </script>
+  </body>
+</html>

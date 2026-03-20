@@ -1,0 +1,80 @@
+/* Global */
+
+/* SCHRIFTARTEN (Osake, Amanojaku) */
+@font-face {
+  font-family: "Osake";
+  src:
+    url("../japan-font/Osake.otf") format("opentype"),
+    url("../japan-font/Osake.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amanojaku";
+  src: url("../japan-font/amanojaku.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Punkte & Satzzeichen: Japan-Fonts haben oft keine Punkte – Fallback auf Systemschrift */
+@font-face {
+  font-family: "AmanojakuPunct";
+  src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
+  unicode-range: U+002E, U+002C, U+003A, U+003B;
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 100vh, kein Scrollbalken */
+html,
+body {
+  height: 100vh;
+  overflow: hidden;
+  overflow-x: hidden;
+  margin: 0;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #2c3e50;
+}
+
+/* Hintergrund aus JS */
+body {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Zoom 90 % – Hintergrund bleibt voll sichtbar */
+.app {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  transform: scale(0.9);
+  transform-origin: top left;
+}
+
+/* main: Margin-Reset */
+main.content {
+  margin: 0;
+}
+
+/* Tabellen borders in calendar.css */
+table {
+  border-collapse: collapse;
+}
+
+table,
+th,
+td {
+  border: none;
+}

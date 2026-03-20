@@ -1,0 +1,71 @@
+/* Unit – Rolle + Pergament + Kalender (feste Größe, keine Quetschung) */
+
+.calendar-unit {
+  flex-shrink: 0;
+  flex-grow: 0;
+  /* Einheitlich ~8 % größer – Rolle, Pergament, Kalender */
+  width: 605px;
+  min-width: 605px;
+  height: 562px;
+  min-height: 562px;
+  margin: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* Rolle (JS setzt Bild) – füllt Unit komplett */
+.calendar-unit__roll {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("../layout_pictures/kalender-style.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* Pergament – feste Größe, zentriert (etwas größer in der Rolle) */
+.calendar-unit__parchment {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 465px;
+  height: 425px;
+  background-image: url("../layout_pictures/parchment_sheet.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Kalender – feste Breite, Monatszeile + Grid getrennt (etwas größer in der Rolle) */
+.calendar-unit__calendar {
+  position: relative;
+  z-index: 2;
+  width: 365px;
+}
+
+/* Kleine Viewports: Kalender proportional verkleinern (wie Desktop) */
+@media (max-width: 720px) {
+  .calendar-unit {
+    transform: scale(0.85);
+    transform-origin: center top;
+  }
+}
+
+@media (max-width: 560px) {
+  .calendar-unit {
+    transform: scale(0.7);
+    transform-origin: center top;
+  }
+}

@@ -1,0 +1,267 @@
+/* Sidebar */
+
+/* SIDEBAR CONTAINER – schmal, kompakt, passt in Viewport */
+.sidebar {
+  width: clamp(200px, 18vw, 240px);
+  min-width: clamp(200px, 18vw, 240px);
+  max-height: calc(100vh - 40px);
+  background-image: url("../layout_pictures/sidebar1.png");
+  background-size: 100% 100%;
+  background-position: top left;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px 20px 12px;
+  margin: 20px 12px 20px 0;
+  height: calc(100vh - 40px);
+  position: relative;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+/* TITEL-BEREICH – Abstand zu den Rändern */
+.sidebar__nav {
+  padding: 16px 16px 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* Kalender – kleinere Schrift, angepasst an Sidebar */
+.sidebar__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  letter-spacing: 0.05em;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+  font-family:
+    "Osake",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  margin: 0;
+  display: block;
+  line-height: 1.2;
+}
+
+/* linksbündig */
+.sidebar__title--german {
+  text-align: left;
+  padding-left: 0;
+  margin-bottom: 6px;
+  margin-top: 0;
+}
+
+/* rechtsbündig, Japanisch kleiner */
+.sidebar__title--japanese {
+  text-align: right;
+  padding-right: 0;
+  margin-top: 0;
+  font-size: 0.95rem;
+}
+
+/* Ansicht umschalten */
+.sidebar__view-switch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 6px 0;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.sidebar__view-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(40, 30, 20, 0.5);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #1a140c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.sidebar__view-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(40, 30, 20, 0.7);
+}
+
+.sidebar__view-btn--active {
+  background: rgba(201, 167, 113, 0.4);
+  border-color: rgba(201, 167, 113, 0.6);
+  color: #1a140c;
+}
+
+.sidebar__view-btn--active:hover {
+  background: rgba(201, 167, 113, 0.5);
+}
+
+/* INFO-KARTEN CONTAINER – scrollbar, unterer Teil sichtbar */
+.sidebar__info-cards {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 6px 12px 6px;
+  position: relative;
+  z-index: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Karte */
+.sidebar__info-card {
+  background-image: url("../layout_pictures/info_field.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 3px;
+  min-height: 36px;
+  flex-shrink: 0;
+}
+
+/* Label */
+.sidebar__info-card-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(43, 32, 19, 0.55);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* Value */
+.sidebar__info-card-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1a140c;
+  font-family: "AmanojakuPunct", "Amanojaku", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+}
+
+/* Japanische Ereignisse – Ladebalken */
+.sidebar__info-card-loading {
+  width: 100%;
+  height: 4px;
+  background: rgba(43, 32, 19, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.sidebar__info-card-loading-bar {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #c9a771, rgba(201, 167, 113, 0.6));
+  border-radius: 2px;
+  animation: sidebarLoadingBar 1.2s ease-in-out infinite;
+}
+
+@keyframes sidebarLoadingBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+/* Sidebar versteckt */
+.sidebar.sidebar--hidden {
+  width: 0;
+  min-width: 0;
+  flex: 0 0 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.sidebar {
+  transition:
+    width 0.3s ease,
+    min-width 0.3s ease,
+    padding 0.3s ease,
+    margin 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* Toggle */
+.sidebar-toggle {
+  position: fixed;
+  top: 10px;
+  left: 8px;
+  z-index: 100;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201, 167, 113, 0.25);
+  border-radius: 6px;
+  background: rgba(26, 20, 12, 0.5);
+  color: #c9a771;
+  font-size: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+
+/* Hamburger-Menü (3 Striche) */
+.sidebar-toggle::before,
+.sidebar-toggle::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #c9a771;
+  border-radius: 1px;
+  transition: all 0.25s ease;
+}
+
+.sidebar-toggle::before {
+  box-shadow: 0 6px 0 #c9a771;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(26, 20, 12, 0.75);
+  border-color: rgba(201, 167, 113, 0.45);
+  transform: scale(1.05);
+}
+
+.sidebar-toggle:hover::before,
+.sidebar-toggle:hover::after {
+  background: #d4b88a;
+}
+
+.sidebar-toggle:hover::before {
+  box-shadow: 0 6px 0 #d4b88a;
+}
+
+/* Schließen = X-Symbol */
+.sidebar-toggle--active::before {
+  transform: rotate(45deg) translate(2px, 2px);
+  box-shadow: none;
+}
+
+.sidebar-toggle--active::after {
+  transform: rotate(-45deg) translate(2px, -2px);
+}

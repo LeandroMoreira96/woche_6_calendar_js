@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalenderblatt</title>
+    <script>
+      (function() {
+        if (window.location.pathname.indexOf("mobile.html") !== -1) return;
+        function checkAndRedirect() {
+          var isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);  // 768px = typische Tablet-Grenze
+          if (isMobile) window.location.replace("mobile.html");
+        }
+        checkAndRedirect();
+        var resizeTimer;
+        window.addEventListener("resize", function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(checkAndRedirect, 150);  // 150ms Debounce
+        });
+        window.addEventListener("orientationchange", function() {
+          setTimeout(checkAndRedirect, 100);
+        });
+      })();
+    </script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/sidebar.css" />
+    <link rel="stylesheet" href="styles/calendar-unit.css" />
+    <link rel="stylesheet" href="styles/calendar.css" />
+    <link rel="stylesheet" href="styles/history.css" />
+    <link rel="stylesheet" href="styles/date-picker.css" />
+  </head>
+
+  <body>
+    <!-- app -->
+    <div class="app">
+
+      <!-- Sidebar Toggle -->
+      <button id="sidebar-toggle-button" class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Sidebar"></button>
+
+      <!-- Sidebar -->
+      <aside class="sidebar sidebar--hidden">
+        <nav class="sidebar__nav">
+          <!-- Titel -->
+          <span class="sidebar__title sidebar__title--german">Kalender</span>
+          <span class="sidebar__title sidebar__title--japanese">カレンダー</span>
+          <!-- Ansicht umschalten -->
+          <div class="sidebar__view-switch">
+            <button type="button" id="view-month" class="sidebar__view-btn sidebar__view-btn--active" onclick="setViewMode('month')">Monatsansicht</button>
+          </div>
+        </nav>
+
+        <!-- Info-Karten -->
+        <div class="sidebar__info-cards" id="sidebar-info-cards">
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <main class="content" id="main-area">
+
+        <!-- Monatsansicht (aktueller Monat) -->
+        <div class="calendar-unit" id="view-month-container">
+          <div class="calendar-unit__roll" id="calendar-roll-area"></div>
+          <div class="calendar-unit__parchment"></div>
+          <div class="calendar-unit__calendar" id="calendar-area">
+            <!-- calendar-area -->
+          </div>
+        </div>
+
+        <!-- Info -->
+        <section class="content__info" id="content-info">
+          <div class="content__header">
+            <div class="content__title-block">
+              <h1 class="content__title">Kalenderblatt</h1>
+              <span class="content__title-spacer">   </span>
+              <span class="content__month-year" id="content-month-year"></span>
+            </div>
+            <div class="content__header-controls">
+              <select id="state-select" class="content__control-select" onchange="changeStateSelection()">
+                <option value="ALLE">Alle (bundesweit)</option>
+                <option value="DE-BW">Baden-Württemberg</option>
+                <option value="DE-BY">Bayern</option>
+                <option value="DE-BE">Berlin</option>
+                <option value="DE-BB">Brandenburg</option>
+                <option value="DE-HB">Bremen</option>
+                <option value="DE-HH">Hamburg</option>
+                <option value="DE-HE">Hessen</option>
+                <option value="DE-MV">Mecklenburg-Vorpommern</option>
+                <option value="DE-NI">Niedersachsen</option>
+                <option value="DE-NW">Nordrhein-Westfalen</option>
+                <option value="DE-RP">Rheinland-Pfalz</option>
+                <option value="DE-SL">Saarland</option>
+                <option value="DE-SN">Sachsen</option>
+                <option value="DE-ST">Sachsen-Anhalt</option>
+                <option value="DE-SH">Schleswig-Holstein</option>
+                <option value="DE-TH">Thüringen</option>
+              </select>
+              <button id="holiday-button" class="content__control-btn" onclick="toggleHolidays()">
+                Feiertage ausblenden
+              </button>
+              <button class="content__control-btn" onclick="goToToday()">
+                Heute
+              </button>
+            </div>
+          </div>
+
+          <!-- Intro -->
+          <p class="content__intro" id="content-intro"></p>
+
+          <!-- Feiertage -->
+          <div id="holiday-list" style="margin-bottom: 15px; font-size: 0.9rem; color: #c9a771; line-height: 1.6;"></div>
+
+          <!-- History (nur in Monatsansicht sichtbar) -->
+          <div id="history-section">
+            <h2 class="content__subtitle content__subtitle--history" id="history-title">Historische Ereignisse</h2>
+            <span class="content__history-japan-hint" id="history-japan-hint"></span>
+            <span class="content__history-non-japan-hint" id="history-non-japan-hint"></span>
+            <ul class="content__events" id="history-events-list">
+              <!-- history-events-list -->
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Datumsauswahl Overlay -->
+    <div id="date-picker-overlay" class="date-picker-overlay" onclick="closeDatePickerOnBackdrop(event)">
+      <div class="date-picker-box" onclick="event.stopPropagation()">
+        <h3>Datum auswählen</h3>
+        <div class="date-picker-row">
+          <span class="date-picker-label">Jahr</span>
+          <select id="date-picker-year" class="date-picker-select" onchange="updateDatePickerDayOptions()"></select>
+        </div>
+        <div class="date-picker-row">
+          <span class="date-picker-label">Monat</span>
+          <select id="date-picker-month" class="date-picker-select" onchange="updateDatePickerDayOptions()"></select>
+        </div>
+        <div class="date-picker-row">
+          <span class="date-picker-label">Tag</span>
+          <select id="date-picker-day" class="date-picker-select">
+            <option value="">– Kein Tag –</option>
+          </select>
+        </div>
+        <div class="date-picker-actions">
+          <button type="button" class="date-picker-btn date-picker-btn--secondary" onclick="closeDatePicker()">Abbrechen</button>
+          <button type="button" class="date-picker-btn date-picker-btn--primary" onclick="applyDatePicker()">Gehe zu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/date-utils.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/holidays.js"></script>
+    <script src="js/backgrounds.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/animations/core.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

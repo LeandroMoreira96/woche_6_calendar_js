@@ -1,0 +1,485 @@
+/* Kalender */
+
+/* CONTENT-BEREICH */
+.content {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 16px;
+  height: 100vh;
+  padding: 12px;
+  margin: 0;
+  background-color: transparent;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: all 0.3s ease;
+}
+
+/* Sidebar eingeklappt: Content begrenzen, damit Samurai rechts sichtbar bleibt */
+.content:not(.content--with-sidebar) {
+  max-width: 80%;
+}
+
+/* Kalenderblatt-Container – breiter für bessere Lesbarkeit */
+.content .content__info {
+  flex: 1 1 auto;
+  min-width: min(100%, 520px);
+  max-width: 1400px;
+  margin-top: clamp(24px, 5vh, 95px);
+  min-height: 520px;
+  overflow-y: auto;
+  align-self: flex-start;
+}
+
+/* Sidebar an: Kalender fix oben, nur Kalenderblatt scrollt */
+.content--with-sidebar {
+  min-width: min(605px, 100%);
+  width: 100%;
+  max-width: 65%;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 16px;
+  overflow-y: hidden;
+  max-height: 100vh;
+}
+
+/* Kalender zentriert oben, zuerst */
+.content--with-sidebar .calendar-unit {
+  align-self: center;
+  order: 1;
+}
+
+/* Kalenderblatt-Container – nimmt Resthöhe, scrollt nur intern */
+.content--with-sidebar .content__info {
+  max-width: 100%;
+  width: 100%;
+  margin-top: 0;
+  min-height: 0;
+  flex: 1 1 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  align-self: stretch;
+  order: 2;
+  min-width: 0;
+}
+
+/* NAVIGATIONS-BUTTONS (PFEILE) */
+.calendar-nav-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0 auto;
+  cursor: pointer;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  line-height: 1;
+}
+
+/* Hover: heller, größer */
+.calendar-nav-button:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.15);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Active: kurz kleiner */
+.calendar-nav-button:active {
+  transform: scale(0.95);
+}
+
+/* Margin für Kalender-Unit */
+.content .calendar-unit {
+  margin-bottom: 15px;
+  align-self: flex-start;
+}
+
+/* MONATSZEILE – ohne Abrundung, Pfeile nicht abschneiden */
+.calendar-unit__calendar .calendar-header-cell,
+.content .calendar-header-cell {
+  width: 365px;
+  padding: 10px 8px;
+  background: transparent;
+  position: relative;
+  margin-bottom: 0;
+  box-sizing: border-box;
+}
+
+/* Grid-Wrapper – nur Mo–So + Datumszeilen, echte runde Ecken */
+.calendar-unit__calendar .calendar-grid-wrapper,
+.content .calendar-grid-wrapper {
+  width: 365px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(40, 30, 20, 0.75);
+  box-sizing: border-box;
+}
+
+/* MAIN-KALENDER TABELLE – nur Grid (Mo–So + 6 Zeilen) */
+.calendar-unit__calendar .calendar--main,
+.content .calendar--main {
+  font-size: 0.98rem;
+  width: 365px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+  backdrop-filter: none;
+  table-layout: fixed;
+  height: 208px;
+  margin: 0;
+}
+
+.calendar-unit__calendar .calendar-header-simple,
+.content .calendar-header-simple {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a140c;
+  padding: 10px;
+}
+
+/* BASIS ZELLEN – sauberes Grid, auch Mobile */
+.content .calendar--main th,
+.content .calendar--main td,
+.calendar-unit__calendar .calendar--main th,
+.calendar-unit__calendar .calendar--main td {
+  padding: 3px 5px;
+  text-align: center;
+  border: 1px solid rgba(40, 30, 20, 0.7);
+  color: #2b2013;
+  background: transparent;
+  font-weight: 500;
+  height: 34px;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* Alle 6 Zeilen gleich hoch, tbody leer = minimaler Platz nur für Rundung */
+.content .calendar--main thead {
+  height: 100%;
+}
+
+.content .calendar--main tbody {
+  height: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.content .calendar--main tbody tr {
+  height: 0;
+}
+
+.content .calendar--main thead tr {
+  height: calc(100% / 6);
+}
+
+/* Pfeile + Monat */
+.calendar-header-flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* Monatsname */
+.calendar-header-flex .month-header {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: "AmanojakuPunct", "Amanojaku", Arial, sans-serif;
+  color: #1a140c;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+/* Pfeile – etwas eingerückt Richtung Monat (nicht abgeschnitten) */
+.calendar-header-flex .calendar-nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.calendar-header-flex .calendar-nav-button:first-child {
+  left: 4px;
+}
+
+.calendar-header-flex .calendar-nav-button:last-child {
+  right: 4px;
+}
+
+/* Wochentage – Mo oben links, So oben rechts abgerundet (erste Zeile im Grid) */
+.content .calendar--main thead tr:first-child th,
+.calendar-unit__calendar .calendar--main thead tr:first-child th {
+  background: transparent;
+  color: #1a140c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 10px;
+  border: 1px solid rgba(40, 30, 20, 0.75);
+  border-bottom: 2px solid rgba(40, 30, 20, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: none;
+  width: calc(100% / 7);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.content .calendar--main thead tr:first-child th:first-child,
+.calendar-unit__calendar .calendar--main thead tr:first-child th:first-child {
+  border-top-left-radius: 11px;
+}
+
+.content .calendar--main thead tr:first-child th:last-child,
+.calendar-unit__calendar .calendar--main thead tr:first-child th:last-child {
+  border-top-right-radius: 11px;
+}
+
+/* Tage – td: Systemschrift für Zahlen (keine Japan-Schrift) */
+.content .calendar--main tbody td,
+.content .calendar--main thead td,
+.calendar-unit__calendar .calendar--main tbody td,
+.calendar-unit__calendar .calendar--main thead td {
+  color: #2b2013;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  text-shadow: none;
+  width: calc(100% / 7);
+  position: relative;
+}
+
+/* Klickbare Tage = Hand-Cursor */
+.content .calendar--main tbody td:not(:empty),
+.content .calendar--main thead td:not(:empty),
+.calendar-unit__calendar .calendar--main tbody td:not(:empty),
+.calendar-unit__calendar .calendar--main thead td:not(:empty) {
+  cursor: pointer;
+}
+
+/* WOCHENENDEN */
+.content .calendar--main th.saturday,
+.content .calendar--main td.saturday,
+.calendar-unit__calendar .calendar--main th.saturday,
+.calendar-unit__calendar .calendar--main td.saturday,
+.sidebar .calendar--sidebar th.saturday,
+.sidebar .calendar--sidebar td.saturday {
+  background-color: transparent;
+  color: #8b2525;
+  font-weight: bold;
+}
+
+.content .calendar--main th.sunday,
+.content .calendar--main td.sunday,
+.calendar-unit__calendar .calendar--main th.sunday,
+.calendar-unit__calendar .calendar--main td.sunday,
+.sidebar .calendar--sidebar th.sunday,
+.sidebar .calendar--sidebar td.sunday {
+  background-color: transparent;
+  color: #8b2525;
+  font-weight: bold;
+}
+
+/* Sa/So Rand */
+.content .calendar--main th.saturday,
+.content .calendar--main td.saturday,
+.calendar-unit__calendar .calendar--main th.saturday,
+.calendar-unit__calendar .calendar--main td.saturday,
+.sidebar .calendar--sidebar th.saturday,
+.sidebar .calendar--sidebar td.saturday {
+  border-left: 2px solid rgba(139, 37, 37, 0.5);
+  border-right: 2px solid rgba(139, 37, 37, 0.5);
+}
+
+.content .calendar--main th.sunday,
+.content .calendar--main td.sunday,
+.calendar-unit__calendar .calendar--main th.sunday,
+.calendar-unit__calendar .calendar--main td.sunday,
+.sidebar .calendar--sidebar th.sunday,
+.sidebar .calendar--sidebar td.sunday {
+  border-left: 2px solid rgba(139, 37, 37, 0.5);
+  border-right: 2px solid rgba(139, 37, 37, 0.5);
+}
+
+/* Vor-/Folgemonat */
+.content .calendar--main td.other-month,
+.calendar-unit__calendar .calendar--main td.other-month {
+  color: rgba(43, 32, 19, 0.25);
+  font-weight: normal;
+}
+
+.content .calendar--main td.other-month.saturday,
+.content .calendar--main td.other-month.sunday,
+.calendar-unit__calendar .calendar--main td.other-month.saturday,
+.calendar-unit__calendar .calendar--main td.other-month.sunday {
+  color: rgba(139, 37, 37, 0.2);
+}
+
+/* Leere Zellen */
+.content .calendar--main td.empty-cell,
+.calendar-unit__calendar .calendar--main td.empty-cell,
+.sidebar .calendar--sidebar td.empty-cell {
+  background: transparent;
+  cursor: default;
+}
+
+/* Sa/So-Rand auch bei leeren Zellen */
+.content .calendar--main td.empty-cell.saturday,
+.content .calendar--main td.empty-cell.sunday,
+.calendar-unit__calendar .calendar--main td.empty-cell.saturday,
+.calendar-unit__calendar .calendar--main td.empty-cell.sunday,
+.sidebar .calendar--sidebar td.empty-cell.saturday,
+.sidebar .calendar--sidebar td.empty-cell.sunday {
+  border-left: 2px solid rgba(139, 37, 37, 0.3);
+  border-right: 2px solid rgba(139, 37, 37, 0.3);
+}
+
+/* FEIERTAGE */
+.content .calendar--main td.holiday,
+.calendar-unit__calendar .calendar--main td.holiday,
+.sidebar .calendar--sidebar td.holiday {
+  background: rgba(139, 37, 37, 0.35);
+  color: #8b2525;
+  font-weight: 900;
+  box-shadow: inset 0 0 0 2px rgba(139, 37, 37, 0.6);
+}
+
+/* Heutiger Tag (roter Kreis, japanisch Ensō) */
+.content .calendar--main td.today,
+.calendar-unit__calendar .calendar--main td.today,
+.sidebar .calendar--sidebar td.today {
+  position: relative;
+  z-index: 1;
+}
+
+.content .calendar--main td.today::before,
+.calendar-unit__calendar .calendar--main td.today::before,
+.sidebar .calendar--sidebar td.today::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  background-image: url("../layout_pictures/enso_red.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* In der Sidebar etwas kleiner */
+.sidebar .calendar--sidebar td.today::before {
+  width: 26px;
+  height: 26px;
+}
+
+/* Ausgewählter Tag (schwarzer Kreis) */
+.content .calendar--main td.selected,
+.calendar-unit__calendar .calendar--main td.selected {
+  position: relative;
+  z-index: 1;
+}
+
+.content .calendar--main td.selected::before,
+.calendar-unit__calendar .calendar--main td.selected::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  background-image: url("../layout_pictures/enso_black.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Hover */
+.content .calendar--main td:hover:not(.empty-cell),
+.calendar-unit__calendar .calendar--main td:hover:not(.empty-cell) {
+  cursor: pointer;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+  box-shadow: none;
+  font-weight: 700;
+  color: #1a140c;
+}
+
+.content .calendar--main td,
+.calendar-unit__calendar .calendar--main td {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Untere Ecken abgerundet – unten links und unten rechts */
+.content .calendar--main thead tr:last-child td:first-child,
+.content .calendar--main tbody tr:last-child td:first-child,
+.calendar-unit__calendar .calendar--main thead tr:last-child td:first-child,
+.calendar-unit__calendar .calendar--main tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 11px;
+}
+
+.content .calendar--main thead tr:last-child td:last-child,
+.content .calendar--main tbody tr:last-child td:last-child,
+.calendar-unit__calendar .calendar--main thead tr:last-child td:last-child,
+.calendar-unit__calendar .calendar--main tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 11px;
+}
+
+/* Großer Viewport: Content breiter für Kalenderblatt */
+@media (min-width: 1280px) {
+  .content {
+    width: 90%;
+    max-width: 90%;
+  }
+  .content:not(.content--with-sidebar) {
+    max-width: 79%;
+  }
+}
+
+/* Kleine Bildschirme: Kalender oben, Info unten */
+@media (max-width: 1024px) {
+  .content {
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: stretch;
+    overflow-y: auto;
+    overflow-x: auto;
+  }
+  .content .calendar-unit {
+    margin: 20px auto 12px;
+    align-self: center;
+  }
+  .content .content__info {
+    margin-top: 8px;
+    margin-bottom: 20px;
+    min-height: clamp(200px, 35vh, 400px);
+    flex: 1 1 auto;
+  }
+}

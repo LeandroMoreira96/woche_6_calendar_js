@@ -1,0 +1,123 @@
+/* Datumsauswahl (Jahr/Monat/Tag) */
+
+.date-picker-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(2px);
+}
+
+.date-picker-overlay.date-picker--visible {
+  display: flex;
+}
+
+.date-picker-box {
+  background: linear-gradient(180deg, #f5eedf 0%, #e8dfc8 100%);
+  border: 2px solid rgba(201, 167, 113, 0.6);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(26, 20, 12, 0.35);
+  min-width: 280px;
+}
+
+.date-picker-box h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a140c;
+  font-family: "AmanojakuPunct", "Amanojaku", Arial, sans-serif;
+  text-align: center;
+}
+
+.date-picker-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.date-picker-row:last-of-type {
+  margin-bottom: 20px;
+}
+
+.date-picker-label {
+  flex: 0 0 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2b2013;
+}
+
+.date-picker-select {
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(40, 30, 20, 0.4);
+  border-radius: 6px;
+  color: #1a140c;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.date-picker-select:hover {
+  border-color: rgba(201, 167, 113, 0.6);
+}
+
+.date-picker-select:focus {
+  outline: none;
+  border-color: #c9a771;
+}
+
+.date-picker-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.date-picker-btn {
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(40, 30, 20, 0.5);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  transition: all 0.2s ease;
+}
+
+.date-picker-btn--primary {
+  background: #c9a771;
+  color: #1a140c;
+  border-color: rgba(201, 167, 113, 0.8);
+}
+
+.date-picker-btn--primary:hover {
+  background: #d4b88a;
+}
+
+.date-picker-btn--secondary {
+  background: rgba(255, 255, 255, 0.6);
+  color: #2b2013;
+}
+
+.date-picker-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.month-header--clickable {
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.month-header--clickable:hover {
+  background: rgba(201, 167, 113, 0.25);
+}

@@ -1,0 +1,453 @@
+/* Mobile: 2 Seiten (Kalender | Ereignisse), Info-Icon auf Kalender-Seite */
+
+.mobile-body {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.mobile-app {
+  display: flex;
+  flex-direction: column;
+  transform: none;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Scroll: 2 Seiten, rastet in Nähe der Seiten ein */
+.mobile-scroll-container {
+  flex: 1;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-snap-type: y proximity;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
+  overscroll-behavior-y: contain;
+}
+
+.mobile-page {
+  height: 100vh;
+  min-height: 100vh;
+  max-height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 10px 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.mobile-page--1 {
+  position: relative;
+  padding-top: 14px;
+}
+
+/* Kalender: exakt wie Desktop, etwas kleiner, Roll voll sichtbar */
+.mobile-calendar-wrapper {
+  flex-shrink: 0;
+  width: min(98vw, 395px);
+  height: min(96vw, 375px);
+  margin: 6px auto 8px;
+  overflow: hidden;
+  position: relative;
+  min-height: 358px;
+}
+
+/* Mobile: gleiche Unit wie Desktop (605x562), kleiner skaliert damit Rolle vollständig sichtbar */
+.mobile-calendar-wrapper .calendar-unit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 605px;
+  height: 562px;
+  min-width: 605px;
+  min-height: 562px;
+  margin: 0;
+  transform: translate(-50%, -50%) scale(0.6) !important;
+  transform-origin: center;
+}
+
+/* Kalender-Grid: Spalten sauber */
+.mobile-calendar-wrapper .calendar--main {
+  table-layout: fixed;
+  width: 365px !important;
+}
+
+.mobile-calendar-wrapper .calendar--main th,
+.mobile-calendar-wrapper .calendar--main td {
+  width: 14.28% !important;
+  min-width: 0;
+  text-align: center !important;
+  box-sizing: border-box;
+}
+
+@media (min-width: 400px) {
+  .mobile-calendar-wrapper .calendar-unit {
+    transform: translate(-50%, -50%) scale(0.64) !important;
+  }
+}
+
+@media (min-width: 480px) {
+  .mobile-calendar-wrapper .calendar-unit {
+    transform: translate(-50%, -50%) scale(0.65) !important;
+  }
+}
+
+/* Steuerung kompakt */
+.mobile-controls--compact {
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 6px 0 10px;
+  max-width: min(94vw, 360px);
+}
+
+.mobile-controls--compact .mobile-select {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  background: rgba(26, 20, 12, 0.9);
+  color: #e8d5a3;
+  border: 1px solid rgba(201, 167, 113, 0.5);
+}
+
+.mobile-controls-row {
+  display: flex;
+  gap: 6px;
+}
+
+.mobile-btn {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  border-radius: 6px;
+  font-weight: 600;
+  background: rgba(26, 20, 12, 0.9);
+  color: #e8d5a3;
+  border: 1px solid rgba(201, 167, 113, 0.5);
+  cursor: pointer;
+}
+
+.mobile-btn:hover,
+.mobile-btn:active {
+  background: rgba(40, 32, 20, 0.95);
+  color: #f0e0a8;
+}
+
+/* Feiertage-Sektion: transparenter Container – Platz für Japan-Hinweis lassen */
+.mobile-holiday-section {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  max-height: 38vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  max-width: min(94vw, 360px);
+  background: rgba(26, 20, 12, 0.85);
+  border-radius: 10px;
+  border: 1px solid rgba(201, 167, 113, 0.3);
+  padding: 12px 14px;
+  margin-bottom: 4px;
+  box-sizing: border-box;
+}
+
+.mobile-holiday-section__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e8d5a3;
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+
+.mobile-holiday-list {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #e8d5a3;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* "Keine Feiertage" – mittig in Mobile */
+.mobile-holiday-list__empty {
+  display: block;
+  text-align: center;
+}
+
+/* "Feiertage ausgeblendet" – mittig, wenn einblenden */
+.mobile-holiday-hidden-msg {
+  display: block;
+  text-align: center;
+  font-style: italic;
+  color: #e8d5a3;
+}
+
+.mobile-holiday-item {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  text-align: left;
+  background: rgba(40, 32, 20, 0.5);
+  border: 1px solid rgba(201, 167, 113, 0.25);
+  border-radius: 6px;
+  color: #e8d5a3;
+  font-size: inherit;
+  cursor: default;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Hinweis über "Zu den Ereignissen" – fester Container für gute Lesbarkeit */
+.mobile-nav-events-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mobile-japan-events-hint {
+  width: 100%;
+  max-width: min(94vw, 360px);
+  min-height: 28px;
+  padding: 6px 12px;
+  background: rgba(26, 20, 12, 0.92);
+  border: 1px solid rgba(201, 167, 113, 0.5);
+  border-radius: 8px;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: #e8d5a3;
+  text-align: center;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mobile-japan-events-hint--loading .mobile-japan-events-hint__spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(201, 167, 113, 0.3);
+  border-top-color: #c9a771;
+  border-radius: 50%;
+  animation: mobileJapanHintSpinner 0.7s linear infinite;
+}
+
+.mobile-japan-events-hint:not(.mobile-japan-events-hint--loading) .mobile-japan-events-hint__spinner {
+  display: none;
+}
+
+@keyframes mobileJapanHintSpinner {
+  to { transform: rotate(360deg); }
+}
+
+/* Nav-Buttons: schmal, nur so breit wie Inhalt */
+.mobile-nav-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 8px 16px;
+  margin: 0;
+  background: rgba(26, 20, 12, 0.92);
+  border: 2px solid rgba(201, 167, 113, 0.7);
+  border-radius: 8px;
+  color: #e8d5a3;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.mobile-nav-btn:hover,
+.mobile-nav-btn:active {
+  background: rgba(40, 32, 20, 0.95);
+  border-color: #c9a771;
+  color: #f5e6b8;
+}
+
+.mobile-nav-btn__icon {
+  font-size: 1.1rem;
+}
+
+/* Info-Icon: oben rechts auf Kalender-Seite */
+.mobile-info-icon {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(26, 20, 12, 0.92);
+  border: 2px solid rgba(201, 167, 113, 0.7);
+  color: #e8d5a3;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 0;
+}
+
+.mobile-info-icon__svg {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: invert(88%) sepia(21%) saturate(2500%) hue-rotate(359deg) brightness(98%) contrast(92%);
+}
+
+.mobile-info-icon:hover,
+.mobile-info-icon:active {
+  background: rgba(40, 32, 20, 0.95);
+}
+
+.mobile-info-icon:hover .mobile-info-icon__svg,
+.mobile-info-icon:active .mobile-info-icon__svg {
+  filter: invert(92%) sepia(15%) saturate(2000%) hue-rotate(359deg) brightness(102%) contrast(95%);
+}
+
+/* Info-Modal */
+.mobile-info-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.mobile-info-modal--visible {
+  display: flex;
+}
+
+.mobile-info-modal__box {
+  background: rgba(26, 20, 12, 0.96);
+  border: 2px solid rgba(201, 167, 113, 0.6);
+  border-radius: 12px;
+  padding: 20px 16px 24px;
+  max-width: 340px;
+  width: 100%;
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.mobile-info-modal__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #e8d5a3;
+  font-size: 1.6rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.mobile-info-modal__title {
+  font-size: 1.1rem;
+  color: #e8d5a3;
+  margin: 0 0 16px 0;
+  text-align: center;
+}
+
+.mobile-info-cards--modal {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.mobile-info-cards--modal .sidebar__info-card {
+  text-align: center;
+}
+
+/* Seite 2: Historische Ereignisse – ganze Seite scrollt, Stopp-Punkt oben vor Seitenwechsel */
+.mobile-page--2 {
+  padding-top: 8px;
+  min-height: 100vh;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.mobile-page--2 .mobile-info {
+  flex: 1 0 auto;
+  min-height: 0;
+  overflow: visible;
+  width: 100%;
+  max-width: min(94vw, 360px);
+  padding: 12px;
+  padding-bottom: 40px;
+  text-align: center;
+  background: rgba(26, 20, 12, 0.85);
+  border-radius: 10px;
+  border: 1px solid rgba(201, 167, 113, 0.3);
+}
+
+.mobile-header {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.mobile-header .content__title,
+.mobile-header .content__month-year {
+  text-align: center;
+  color: #e8d5a3;
+}
+
+.mobile-holiday-list--events {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.mobile-page--2 #holiday-list {
+  display: none;
+}
+
+.mobile-info #history-section,
+.mobile-info #history-title,
+.mobile-info .content__history-japan-hint,
+.mobile-info .content__history-non-japan-hint {
+  text-align: center;
+}
+
+/* Abstände: Titel + Hinweis zusammen, mehr Platz vor Ereignisliste */
+.mobile-info .content__subtitle--history {
+  margin-bottom: 2px;
+}
+
+.mobile-info .content__history-japan-hint {
+  margin-top: 2px;
+  margin-bottom: 16px;
+}
+
+.mobile-info .content__events {
+  text-align: left;
+  padding-left: 1.2em;
+}
+
+.mobile-info .content__events li {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.95);
+}
